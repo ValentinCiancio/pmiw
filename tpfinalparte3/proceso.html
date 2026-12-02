@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proceso | Un día con MANGO</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/papercss@1.9.2/dist/paper.min.css">
+
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+    <main class="container container-lg">
+
+        <header class="margin-bottom-large">
+            <h1>Un día con MANGO</h1>
+        </header>
+
+        <div>
+            <div class="row fila-principal">
+
+                <div class="col-9 sm-10 col col-pagina">
+                    <article class="card">
+                        <div class="card-body">
+                            <h2 class="card-title">Proceso</h2>
+                            <h4 class="card-subtitle">Cómo fuimos construyendo el proyecto</h4>
+
+                            <div class="tabs">
+                                <input id="tab1" type="radio" name="tabs-proceso" checked>
+                                <label for="tab1">Proceso principal</label>
+
+                                <input id="tab2" type="radio" name="tabs-proceso">
+                                <label for="tab2">Arte y sonido</label>
+
+                                <input id="tab3" type="radio" name="tabs-proceso">
+                                <label for="tab3">Programación</label>
+
+                                <div class="content" id="content1">
+                                    <div class="margin-bottom-large">
+                                        <h4 class="card-subtitle">Proceso inicial</h4>
+                                        <p>Una vez que resolvimos la tematica de nuestra historia/juego, empezamos a
+                                            diseñar
+                                            el flujo hecho en figma, por el cual iba a transcurrir esta historia.</p>
+                                        <p><a href="https://www.figma.com/board/LIvVa0dqpd7B7TbIyMsu8N/Sin-título?node-id=0-1&p=f&t=HylHShzMfrTqPGBZ-0"
+                                                target="_blank"> Ver diagrama de flujo</a></p>
+                                    </div>
+                                    <div class="margin-bottom-large">
+                                        <h4 class="card-subtitle">Aventura grafica</h4>
+                                    <p>Continuamos haciendo la aventura grafica, donde ya que teniamos una gran variedad
+                                        de caminos y posibilidades, terminamos adaptando una parte de la historia, la
+                                        cual se centraba dentro de una casa, haciendo que puedas interactuar con
+                                        cualquier objeto para seguir transcurriendo con la historia.</p>
+                                    <a href="aventura.html" class="paper-btn btn-secondary">Ir a la aventura
+                                        gráfica</a>
+                                    </div>
+                                    <div class="margin-bottom-large">
+                                        <h4 class="card-subtitle">Juego</h4>
+                                    <p>Una vez terminada la aventura grafica, vimos que el juego frog nos iba a venir bien para la parte de la historia donde se decide el primer camino. Hicimos que, en vez de que haya una eleccion, sea el mismo juego el que a perder o ganar divida el camino por el que iba a transcurrir la historia, al ganar Mango consigue cruzar la calle por lo que este puede entrar a la casa, mientras que si pierde este ya no lograria cruzar la calle y pasaria su dia afuera.</p>
+                                    <a href="jugar.html" class="paper-btn btn-secondary">Ir al juego</a>
+                                    </div>
+                                </div>
+                                <div class="content" id="content2">
+                                    <p>Para el arte de nuestro trabajo, en los fondos y diferentes escenas usamos IA para poder generarlas, mientras que diferentes objetos y sprites fueron dibujados por Azul Maldonado. Para la música teminamos usando para la parte exterior de la historia "Hammer Of Justice" de deltarune, mientras que para la parte de adentro usamos "Tv World" tambien de deltarune.  </p>
+                                </div>
+                                <div class="content" id="content3">
+                                    <p>Por temas de tiempo y practicidad, en el primer tp mayor parte del codigo fue hecho por Valentin Ciancio, donde Azul Maldonado tambien trabajo en parte del codigo e hizo gran parte de la historia y de las imagenes, Mientras que en el segundo tp Gran parte del codigo del juego la hizo Azul, mientras que valentin implemento creditos, sonido y pantallas.</p>
+                                </div>
+                            </div>
+
+                            <h2 class="card-title">Integrantes</h2>
+                            <ul>
+                                <li>Valentin Ciancio </li>
+                                <li>Maldonado Azul </li>
+                            </ul>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-3 sm-2 col col-menu">
+                    <div class="lateral">
+                        <nav class="menu-lateral" aria-label="Navegación principal">
+                            <a href="index.html" class="paper-btn">Inicio</a>
+                            <a href="proceso.html" class="paper-btn btn-secondary">Proceso</a>
+                            <a href="aventura.html" class="paper-btn">Aventura gráfica</a>
+                            <a href="jugar.html" class="paper-btn">Juego</a>
+                        </nav>
+                        <img id="mango" class="mango margin-top-large" src="img/mango_sentado.png"
+                            alt="Mango, el gato, sentado" width="450" height="450">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+    </main>
+
+    <script>
+        const maullido = new Audio("data/maullido.mp3");
+        const gato = document.getElementById("mango");
+        const CERRADA = "img/mango_sentado.png";
+        const ABIERTA = "img/mango_boca_abierta.png";
+        new Image().src = ABIERTA; 
+
+        maullido.addEventListener("ended", () => { if (gato) gato.src = CERRADA; });
+
+        let navegando = false;
+        function irA(url) {
+            if (navegando) return;
+            navegando = true;
+            const ir = () => { window.location.href = url; };
+            maullido.addEventListener("ended", ir, { once: true });
+            setTimeout(ir, 2500);
+        }
+
+        document.addEventListener("click", (e) => {
+            const enlace = e.target.closest("a[href]");
+            const cambiaPagina = enlace && enlace.target !== "_blank" && !enlace.getAttribute("href").startsWith("#");
+            if (cambiaPagina) e.preventDefault();
+
+            const yaSuena = !maullido.paused && maullido.currentTime < 0.1;
+            if (!yaSuena) {
+                maullido.currentTime = 0;
+                if (gato) gato.src = ABIERTA;
+                maullido.play().catch(() => {
+                    if (gato) gato.src = CERRADA;
+                    if (cambiaPagina) window.location.href = enlace.href;
+                });
+            }
+
+            if (cambiaPagina) irA(enlace.href);
+        });
+    </script>
+
+</body>
+
+</html>

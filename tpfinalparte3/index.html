@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio | Un día con MANGO</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/papercss@1.9.2/dist/paper.min.css">
+
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+    <main class="container container-lg">
+
+        <header class="margin-bottom-large">
+            <h1>Un día con MANGO</h1>
+        </header>
+
+        <div>
+            <div class="row fila-principal">
+
+                <div class="col-9 sm-10 col col-pagina">
+                    <article class="card">
+                        <div class="card-body">
+                            <h2 class="card-title">Bienvenido</h2>
+                            <h4 class="card-subtitle">Mango</h4>
+                            <p class="card-text">
+                                Quisimos representar un día en la vida de un gato callejero para mostrar las dificultades que enfrenta al tener que sobrevivir día a día en la calle, en comparación con un gato que tiene un hogar. Nuestro objetivo es generar conciencia en las personas que interactúen con el proyecto e incentivarlas a adoptar gatos y otros animales que viven en situación de calle, brindándoles la oportunidad de tener un hogar y una mejor calidad de vida.
+                            </p>
+                            <div class="botones-centrados">
+                                <a href="aventura.html" class="paper-btn btn-secondary">Ir a la aventura gráfica</a>
+                                <a href="jugar.html" class="paper-btn btn-secondary">Ir al juego</a>                               
+                            </div>
+                        </div>
+                    </article>
+
+                    <div class="row margin-top">
+                        <div class="col-12 sm-6 col">
+                            <div class="alert alert-primary">
+                                <h4>Temática</h4>
+                                <p>La temática del trabajo es representar "un día cotidiano de" un personaje a elección. En nuestro caso, elegimos mostrar un día en la vida de un gato callejero.</p>
+                            </div>
+                        </div>
+                        <div class="col-12 sm-6 col">
+                            <div class="alert alert-success">
+                                <h4>Integrantes</h4>
+                                <p>Maldonado Azul - 125620/4</p>
+                                <p>Valentin Ciancio - 125553/1</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="col-3 sm-2 col col-menu">
+                    <div class="lateral">
+                        <nav class="menu-lateral" aria-label="Navegación principal">
+                            <a href="index.html" class="paper-btn btn-secondary">Inicio</a>
+                            <a href="proceso.html" class="paper-btn">Proceso</a>
+                            <a href="aventura.html" class="paper-btn">Aventura gráfica</a>
+                            <a href="jugar.html" class="paper-btn">Juego</a>
+                        </nav>
+                        <img id="mango" class="mango margin-top-large" src="img/mango_sentado.png" alt="Mango, el gato, sentado" width="450" height="450">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+    </main>
+
+<script>
+  const maullido = new Audio("data/maullido.mp3");
+  const gato = document.getElementById("mango");
+  const CERRADA = "img/mango_sentado.png";
+  const ABIERTA = "img/mango_boca_abierta.png";
+  new Image().src = ABIERTA; 
+
+  maullido.addEventListener("ended", () => { if (gato) gato.src = CERRADA; });
+
+  let navegando = false;
+  function irA(url) {
+    if (navegando) return;
+    navegando = true;
+    const ir = () => { window.location.href = url; };
+    maullido.addEventListener("ended", ir, { once: true });
+    setTimeout(ir, 2500); 
+  }
+
+  document.addEventListener("click", (e) => {
+    const enlace = e.target.closest("a[href]");
+    const cambiaPagina = enlace && enlace.target !== "_blank" && !enlace.getAttribute("href").startsWith("#");
+    if (cambiaPagina) e.preventDefault();
+
+    const yaSuena = !maullido.paused && maullido.currentTime < 0.1;
+    if (!yaSuena) {
+      maullido.currentTime = 0;
+      if (gato) gato.src = ABIERTA;
+      maullido.play().catch(() => {
+        if (gato) gato.src = CERRADA;
+        if (cambiaPagina) window.location.href = enlace.href;
+      });
+    }
+
+    if (cambiaPagina) irA(enlace.href);
+  });
+</script>
+
+</body>
+</html>
